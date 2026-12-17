@@ -185,6 +185,36 @@
       "symbols": ["🎤", "🎧", "🎹", "🎵", "💿", "⭐️"],
       "sudoku": "Stage Sudoku",
       "sudoku_zh": "舞台数独"
+    },
+    {
+      "id": "pooh", "name": "Winnie the Pooh", "name_zh": "小熊维尼",
+      "background": "DFEAD6", "version": 1,
+      "symbols": ["🍯", "🐝", "🎈", "🪵", "🌼", "🦋"],
+      "sudoku": "Honey Sudoku", "sudoku_zh": "蜂蜜数独"
+    },
+    {
+      "id": "mickey", "name": "Mickey Mouse", "name_zh": "米奇",
+      "background": "DCEAF5", "version": 1,
+      "symbols": ["🧤", "🎶", "🎬", "🚢", "⭐️", "🎺"],
+      "sudoku": "Steamboat Sudoku", "sudoku_zh": "汽船数独"
+    },
+    {
+      "id": "tutu", "name": "Big Ear Tutu", "name_zh": "大耳朵图图",
+      "background": "E0EDD9", "version": 1,
+      "symbols": ["⭐️", "🖍️", "🍦", "🎒", "⚽️", "🐈"],
+      "sudoku": "Tutu Sudoku", "sudoku_zh": "图图数独"
+    },
+    {
+      "id": "pleasantgoat", "name": "Pleasant Goat", "name_zh": "喜羊羊",
+      "background": "CFE4DC", "version": 1,
+      "symbols": ["🔔", "☁️", "🌿", "⚽️", "🌀", "🌞"],
+      "sudoku": "Bell Sudoku", "sudoku_zh": "铃铛数独"
+    },
+    {
+      "id": "wolffy", "name": "Wolffy", "name_zh": "灰太狼",
+      "background": "F5E1CB", "version": 1,
+      "symbols": ["🧢", "🔧", "💡", "🏰", "🧣", "⚙️"],
+      "sudoku": "Inventor Sudoku", "sudoku_zh": "发明家数独"
     }
   ]
 }

@@ -28,10 +28,9 @@ def render():
                 draw.text((18, cy+76), action, fill='#596076', font=label)
     sheet.save(ROOT / 'action-preview.png')
 
-    # Reserve the last row for the unchanged reference character and the new one.
-    rows = [('cat','shiba','panda','rabbit'), ('bear','frog','penguin','capybara'),
-            ('snorlax','cinnamoroll','kirby'), ('littleprince','kriswu')]
-    cast = Image.new('RGB', (960, 1016), '#f9f6ee')
+    keys = list(avatars)
+    rows = [keys[n:n+4] for n in range(0, len(keys), 4)]
+    cast = Image.new('RGB', (960, 100 + 229*len(rows)), '#f9f6ee')
     pen = ImageDraw.Draw(cast)
     pen.text((36,24), 'Avatar Work Pet', font=ImageFont.load_default(size=38), fill='#36384b')
     for row, group in enumerate(rows):
