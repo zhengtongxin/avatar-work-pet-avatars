@@ -28,6 +28,24 @@ def render():
                 draw.text((18, cy+76), action, fill='#596076', font=label)
     sheet.save(ROOT / 'action-preview.png')
 
+    # Reserve the last row for the unchanged reference character and the new one.
+    rows = [('cat','shiba','panda','rabbit'), ('bear','frog','penguin','capybara'),
+            ('snorlax','cinnamoroll','kirby'), ('littleprince','kriswu')]
+    cast = Image.new('RGB', (960, 1016), '#f9f6ee')
+    pen = ImageDraw.Draw(cast)
+    pen.text((36,24), 'Avatar Work Pet', font=ImageFont.load_default(size=38), fill='#36384b')
+    for row, group in enumerate(rows):
+        for col, key in enumerate(group):
+            avatar = avatars[key]
+            cx = (960 - 222*len(group))//2 + 111 + 222*col
+            cy = 175 + 229*row
+            pen.ellipse((cx-78,cy-78,cx+78,cy+78), fill='#'+avatar['background'])
+            with Image.open(ROOT/key/'idle/00.png') as frame:
+                sprite = frame.convert('RGBA').resize((202,202), Image.Resampling.LANCZOS)
+            cast.paste(sprite,(cx-101,cy-107),sprite)
+            pen.text((cx,cy+85),avatar['name'],anchor='mt',font=title,fill='#36384b')
+    cast.save(ROOT / 'cast-preview.png')
+
 
 if __name__ == '__main__':
     render()

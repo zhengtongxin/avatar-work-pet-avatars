@@ -5,7 +5,7 @@
       "name": "Cat",
       "name_zh": "猫",
       "background": "F4E5CC",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🐟",
         "🧶",
@@ -22,7 +22,7 @@
       "name": "Shiba",
       "name_zh": "柴犬",
       "background": "D6E6EE",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🦴",
         "🎾",
@@ -39,7 +39,7 @@
       "name": "Panda",
       "name_zh": "熊猫",
       "background": "CFE3CF",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🎋",
         "🍃",
@@ -56,7 +56,7 @@
       "name": "Rabbit",
       "name_zh": "兔子",
       "background": "F6D9DE",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🥕",
         "🥬",
@@ -73,7 +73,7 @@
       "name": "Bear",
       "name_zh": "小熊",
       "background": "F3E2C4",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🍯",
         "🐝",
@@ -90,7 +90,7 @@
       "name": "Frog",
       "name_zh": "青蛙",
       "background": "FBEBBE",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🪰",
         "🌸",
@@ -107,7 +107,7 @@
       "name": "Penguin",
       "name_zh": "企鹅",
       "background": "CFE4F2",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🐟",
         "🧊",
@@ -124,7 +124,7 @@
       "name": "Capybara",
       "name_zh": "水豚",
       "background": "DDE9D2",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🍊",
         "🌿",
@@ -141,7 +141,7 @@
       "name": "Snorlax",
       "name_zh": "卡比兽",
       "background": "D6E9DD",
-      "version": 1,
+      "version": 2,
       "symbols": ["🍙", "🍎", "💤", "🍯", "🌳", "🍇"],
       "sudoku": "Snordoku",
       "sudoku_zh": "卡比兽数独"
@@ -151,7 +151,7 @@
       "name": "Cinnamoroll",
       "name_zh": "玉桂狗",
       "background": "D5EAF9",
-      "version": 1,
+      "version": 2,
       "symbols": ["☁️", "☕️", "🎀", "🧁", "🫖", "⭐️"],
       "sudoku": "Cinnadoku",
       "sudoku_zh": "玉桂狗数独"
@@ -161,7 +161,7 @@
       "name": "Kirby",
       "name_zh": "星之卡比",
       "background": "E6E5FA",
-      "version": 1,
+      "version": 2,
       "symbols": ["🌟", "🍅", "🍭", "🗡️", "🌈", "🍰"],
       "sudoku": "Kirbydoku",
       "sudoku_zh": "星之卡比数独"
@@ -175,6 +175,16 @@
       "symbols": ["🌹", "🦊", "🪐", "⭐️", "🌋", "🐑"],
       "sudoku": "Prince Sudoku",
       "sudoku_zh": "小王子数独"
+    },
+    {
+      "id": "kriswu",
+      "name": "Kris Wu",
+      "name_zh": "吴亦凡",
+      "background": "E4E2F0",
+      "version": 1,
+      "symbols": ["🎤", "🎧", "🎹", "🎵", "💿", "⭐️"],
+      "sudoku": "Stage Sudoku",
+      "sudoku_zh": "舞台数独"
     }
   ]
 }

@@ -1,143 +1,223 @@
-"""Draw the Snorlax animation frames using macOS sips (no downloaded artwork)."""
+"""Draw Snorlax and his berry picnic, from paths (Python 3 + Pillow).
 
-import math
+Reuses only the little prince's supersampled pen, not its artwork. All coordinates
+are in the original 256px sprite space. Render from anywhere with this script.
+"""
+from math import cos, pi, sin
 from pathlib import Path
-import subprocess
-from tempfile import TemporaryDirectory
+from PIL import Image, ImageDraw
+from draw_littleprince import Pen, S, path
 
 OUT = Path(__file__).resolve().parents[1] / 'snorlax'
 COUNTS = dict(idle=1, hello=5, jump=5, run=8, shake=5, drink=5, sleep=5,
               stretch=4, toilet=10, offwork=8)
-INK, FUR, SHADE = '#294248', '#39636a', '#2f535b'
-CREAM, CREAM_SHADOW, CLAW = '#fff1cc', '#ead5a7', '#fff8e8'
+INK, FUR, SHADOW, LIGHT = '#514b42', '#537f78', '#3d6664', '#83a394'
+CREAM, MILK, HONEY, CLAW = '#f6e4bc', '#fff0cf', '#e3c99c', '#fff6dd'
+LEAF, PEACH, RED = '#82935d', '#edb396', '#c66659'
 
 
-def path(d, fill, stroke=None, width=2.3):
-    return f'<path d="{d}" fill="{fill}" stroke="{stroke or "none"}" stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
+def patch(p, start, *segs, fill, edge=None, w=2.45):
+    p.shape(path(start,*segs),fill,edge,w)
 
 
-def oval(x, y, rx, ry, fill, stroke='none', width=2.1):
-    return f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>'
+def line(p, start, *segs, col=INK, w=2.0):
+    p.line(path(start,*segs),col,w)
 
 
-def group(transform, body):
-    return f'<g transform="{transform}">{body}</g>'
+def leaves(p):
+    # A dropped pair of woodland leaves, folded along the middle.
+    patch(p,(0,0),(-9,-1,-13,-9),(-5,-10,0,-3),(1,-12,8,-15),(12,-5,0,0),
+          fill=LEAF,edge='#59654d',w=1.5)
+    line(p,(0,0),(5,-7),col='#c8c88a',w=1.25)
 
 
-def arm(side, angle):
-    # Shoulder origin, with wrist swept out from the belly.
-    body = path('M-3 -5 C-12 -8 -25 6 -30 20 Q-34 33 -25 36 Q-16 40 -5 26 C3 17 7 2 -3 -5Z', FUR, INK)
-    for x, y in [(-29, 29), (-27, 33), (-24, 34)]:
-        body += path(f'M{x} {y} q-5 4 -4 6 q4 -1 6 -5', CLAW, INK, .9)
-    return group(f'translate({80 if side == 1 else 176} 138) scale({side} 1) rotate({angle})', body)
+def berry(p,x,y,r):
+    p.oval(x,y,r,r*.90,RED,'#885548',1.3)
+    p.oval(x-r*.32,y-r*.32,r*.23,r*.19,'#ffdba9')
 
 
-def foot(side, dx, dy, pitch):
-    body = oval(0, 0, 18, 17, CREAM, INK) + oval(0, 2, 10.6, 9, '#b68b67')
-    for x, y in [(-10,-11),(-3,-14),(4,-14)]:
-        body += path(f'M{x-2} {y+2} q0 -7 2 -8 q3 1 4 7Z', CLAW, INK, 1.1)
-    return group(f'translate({128-side*44+dx} {194+dy}) scale({side} 1) rotate({-21+pitch})', body)
+def rice(p):
+    patch(p,(-12,7),(-14,4,-11,-1),(-5,-11,-1,-12),(3,-14,8,-7),
+          (17,4,14,8),(12,11,-5,11),(-10,11,-12,7),fill=MILK,edge=INK,w=1.9)
+    patch(p,(-4,10),(-4,2),(-1,0,5,1),(6,10),fill=SHADOW)
+    for x,y in [(-5,-3),(2,-7),(8,-1)]: line(p,(x,y),(x+1.5,y-.6),col='#d7ba89',w=1.15)
 
 
-def sparkle(x,y,r, color='#f9bf50'):
-    return group(f'translate({x} {y}) scale({r/10})', path('M0 -10 Q1 -2 8 0 Q1 2 0 10 Q-2 2 -8 0 Q-2 -2 0 -10Z', color,'#c39249',1))
+def lunch(p):
+    # Red-checked bento cloth and a single seaweed-wrapped onigiri.
+    patch(p,(-22,4),(-13,1,-6,2),(9,1,21,6),(15,11,1,13),(-14,11,-22,4),
+          fill='#dc9980',edge='#8a6456',w=1.6)
+    for x in (-12,-4,4): line(p,(x,5),(x+8,10),col='#ffe1b7',w=1.45)
+    rice(p.at(-2,-5,-8,.88,.88)); berry(p,12,4,4); leaves(p.at(13,1,-12,.50,.50))
 
 
-def toilet():
-    ceramic, glaze, edge = '#f6fcfa', '#c9e3e2', '#567d86'
-    # Tank and elbow sit behind the bowl; the lever faces the viewer.
-    tank = path('M182 142h16v31q0 7 -8 8l-14 1v-9h9v-31Z',glaze,edge)
-    tank += path('M174 114h39l-2 34q0 5 -5 5h-26q-5 0 -5-5Z',ceramic,edge,2.5)
-    tank += path('M205 116h6l-2 30q0 4 -4 4h-24v-4h22Z',glaze)
-    tank += path('M173 111h40q3 0 3 3v3h-46v-3q0-3 3-3Z',ceramic,edge)
-    tank += path('M198 125h7','none',edge,3)
-    base = path('M131 189h32q-6 9 -1 14l3 4q2 4 -4 4h-42q-4 0 -3-4l4-5q6-5 4-13Z',ceramic,edge,2.5)
-    base += path('M134 195l20-1q-4 7 0 10l3 3h-9q-4-4-3-9Z',glaze)
-    bowl = path('M77 169q2 22 23 27q15 5 39 3q28-1 42-15q7-7 9-15Z',ceramic,edge,2.7)
-    bowl += path('M91 185q22 12 55 8q30-4 39-17q-9 19-39 21q-36 5-55-12Z',glaze)
-    seat = oval(133,169,58,7,glaze,edge,2.4) + oval(133,167,58,6,ceramic,edge,2.2)
-    seat += oval(134,167,49,3,'#9dbebf')
-    return tank + base + bowl + seat
+def arm(p,side,angle):
+    # Near the shoulder the contour opens onto the torso instead of adding a seam.
+    q=p.at(47*side,-8,side*angle,side,1)
+    patch(q,(-3,-8),(4,-16,11,-8),(18,0,20,14),(22,23,15,26),
+          (8,30,1,20),(-6,13,-7,6),(-9,-2,-3,-8),fill=FUR,edge=INK)
+    patch(q,(-5,4),(-4,17,7,21),(16,25,20,16),(20,26,14,26),
+          (6,29,-1,16),(-5,11,-5,4),fill=SHADOW)
+    line(q,(8,-6),(15,1,15,6),col=LIGHT,w=2.0)
+    for x,y,t in [(18,20,3),(14,24,2),(9,24,0)]:
+        patch(q,(x-2,y),(x+1,y-2,x+2,y),(x+3+t,y+6,x+t,y+6),
+              (x-1,y+3,x-2,y),fill=CLAW,edge=INK,w=1.0)
 
 
-def frame(action, i):
-    n = COUNTS[action]; phase = 2*math.pi*i/n
-    s, c = math.sin(phase), math.cos(phase)
-    ease = (1-c)/2
-    dx=dy=tilt=0; sx=sy=1; left=right=0; fdx=fdy=pitch=0; face=0
-    back=''; fore=''; mouth='smile'; mug=False
-    if action=='hello':
-        right=70+28*s; tilt=-4+2*c; face=-3
-        fore=sparkle(192+3*c,88-4*s,6)+sparkle(201,96+s,3)
-    elif action=='jump':
-        dy=[0,-11,-31,-17,1][i]; sy=[.93,1.03,1.02,.97,.90][i]; sx=2-sy
-        left=right=[-10,25,67,42,-6][i]; fdy=[0,-2,-6,-1,0][i]; pitch=left/6
-        mouth='cheer'
-    elif action=='run':
-        dx=9*s; dy=-7*abs(s); tilt=6+2*c; left=25*s; right=-left
-        fdx=7*s; fdy=7*c; pitch=27*s; face=5
-        for x,y,w in [(36,165,14),(44,174,11)]:
-            back+=path(f'M{x+4*s} {y}h{w}', 'none','#83a4a7',2.8)
-    elif action=='shake':
-        tilt=9*s; dx=4*s; face=6*s; left=8+7*c; right=8-7*c
-        fore=path('M48 116q-5 7 -2 13 M207 114q5 6 3 12','none','#87a8a8',2)
-    elif action=='stretch':
-        left=right=25+80*ease; sy=1+.06*ease; sx=1-.04*ease; mouth='yawn'; tilt=3*s
-    elif action=='sleep':
-        sy=.72+.026*c; sx=1.05; tilt=-8; left=-19; right=-24; mouth='yawn'
-        for j,(x,y,k) in enumerate([(166,91,.65),(180,77,1)]):
-            fore+=group(f'translate({x+2*s} {y-3*ease}) scale({k})',path('M0 0h10L0 10h11','none','#6997a9',2.8))
-    elif action=='drink':
-        right=-43; left=-19+5*s; mug=True; face=4; tilt=-2*ease+2*s; mouth='sip'
-    elif action=='toilet':
-        back=toilet()
-        # Pivot the breathing motion at the seat so the hips stay planted.
-        sx=.80; sy=.75+.017*c; dx=-17; dy=-40; tilt=1.3*s; face=-3
-        left=-12+2*s; right=-18; fdx=-5; fdy=1.5*s; pitch=5
-        fore+=group(f'translate(0 {2*s})',path('M158 83q-4 7 -3 9q2 4 5 0q2 -3 -2 -9Z','#91cadb','#608f9f',1.3))
-    elif action=='offwork':
-        dy=-9*ease; tilt=5*s; left=65+15*s; right=65-15*s; mouth='cheer'
-        for x,y,r in [(49,105,5),(199,92,8),(182,56,4)]:
-            back+=sparkle(x+3*s,y+4*c,r*(1+.16*s))
-        for x,y,col,a in [(62,79,'#da8982',24),(196,118,'#7fb4a9',-30),(154,50,'#d69ca9',38)]:
-            back+=group(f'translate({x+2*s} {y-7*ease}) rotate({a+15*c})',path('M0 0v5','none',col,3))
+def foot(p,side,x,y,a):
+    q=p.at(x,y,side*a,side,1)
+    patch(q,(-15,0),(-17,-14,-5,-19),(8,-23,16,-13),(22,-6,19,3),
+          (17,13,5,15),(-10,18,-15,8),(-17,5,-15,0),fill=CREAM,edge=INK,w=2.4)
+    patch(q,(-12,5),(-2,19,12,9),(17,6,18,3),(17,13,5,14),(-7,16,-12,10),fill=HONEY)
+    patch(q,(-8,-1),(-7,-10,1,-10),(11,-11,13,-2),(15,6,5,9),(-7,12,-9,4),fill='#bc906d',edge='#90715b',w=1.3)
+    line(q,(-4,-4),(-2,-7,3,-7),col='#deaf86',w=1.6)
+    for u,v in [(-8,-14),(-1,-18),(7,-17)]:
+        patch(q,(u-2,v+1),(u-2,v-3,u,v-6),(u+4,v-3,u+4,v+1),
+              (u+2,v+3,u-2,v+1),fill=CLAW,edge=INK,w=1.15)
 
-    body=arm(1,left)+arm(-1,right)
-    # Continuous pear silhouette and short pointed ears; the belly meets the bib.
-    body+=path('M77 127 C74 115 73 98 79 89 L78 64 Q78 58 83 61 L101 73 Q127 61 152 73 L171 60 Q176 57 176 63 L176 88 Q187 103 180 126 C193 141 203 164 199 180 Q195 206 162 207 L96 207 Q61 205 57 182 C53 163 62 141 77 127Z', FUR, INK,3)
-    body+=path('M60 178 Q62 202 97 201 L162 201 Q190 200 198 177 Q197 201 171 205 Q147 212 94 205 Q65 206 60 186Z',SHADE)
-    body+=path('M85 118 Q83 104 97 94 Q107 86 118 88 L128 98 L139 88 Q151 85 161 96 Q174 105 171 118 Q169 127 162 132 C181 142 189 159 187 177 C185 195 160 201 129 201 C94 200 72 193 69 177 C66 159 76 142 94 132 Q87 126 85 118Z',CREAM)
-    body+=path('M70 177 C80 199 156 207 184 181 Q178 200 134 201 Q78 203 70 180Z',CREAM_SHADOW)
-    features=path('M96 107 Q103 106 111 110 M145 110 Q153 106 160 107','none',INK,3.4)
-    if mouth=='smile':
-        features+=path('M116 122 Q127 127 140 121','none',INK,2.5)
-        features+=path('M118 122l2 -6 3 7 M134 123l3 -7 2 6',CLAW,INK,1.2)
-    elif mouth=='cheer':
-        features+=path('M116 119Q129 123 141 118Q141 132 129 132Q119 131 116 119Z','#81545a',INK,2)
-        features+=path('M119 120l3 6 2-5 M134 121l3 4 2-6',CLAW,INK,1)
+
+def torso(p):
+    # Firm outer bean with an asymmetrical haunch and a low, weight-bearing curve.
+    patch(p,(-34,-37),(-49,-32,-57,-14),(-73,11,-65,34),(-59,54,-29,57),
+          (0,63,33,57),(61,55,68,36),(78,7,56,-20),(47,-33,33,-38),
+          (1,-52,-34,-37),fill=FUR,edge=INK,w=2.9)
+    patch(p,(-66,23),(-59,48,-32,50),(4,58,36,49),(56,45,68,27),
+          (67,51,39,55),(9,62,-27,56),(-59,54,-65,36),fill=SHADOW)
+    patch(p,(-41,-12),(-27,-34,3,-33),(37,-34,50,-8),(65,16,57,34),
+          (47,54,12,54),(-27,58,-49,43),(-69,28,-53,0),(-48,-7,-41,-12),fill=CREAM)
+    patch(p,(-48,2),(-36,-25,-5,-26),(23,-30,38,-16),(13,-23,-7,-18),
+          (-27,-15,-38,0),(-46,11,-49,21),(-52,14,-48,2),fill=MILK)
+    patch(p,(-56,29),(-43,49,-9,48),(37,50,58,27),(55,51,22,53),
+          (-18,59,-43,45),(-54,39,-56,29),fill=HONEY)
+    line(p,(27,28),(30,28,33,25),col='#ccac82',w=1.5)
+    line(p,(-50,-15),(-54,-11,-57,-4),col=LIGHT,w=2.4)
+
+
+def head(p,mood):
+    # Small upright ears are part of the same continuous crown; cheeks taper
+    # into a wide neck, overlapping the pear-shaped belly.
+    patch(p,(-43,-18),(-46,-31,-44,-42),(-44,-48,-39,-46),(-28,-42,-23,-36),
+          (-6,-43,16,-39),(22,-38,27,-36),(35,-46,42,-47),(48,-48,46,-38),
+          (44,-28,44,-21),(54,-6,49,9),(46,25,26,31),(-4,39,-29,29),
+          (-51,22,-50,4),(-51,-8,-43,-18),fill=FUR,edge=INK,w=2.8)
+    patch(p,(-41,-41),(-39,-46,-26,-35),(-35,-36,-41,-30),fill=LIGHT)
+    patch(p,(32,-35),(37,-43,43,-43),(42,-35,39,-30),fill=SHADOW)
+    line(p,(-18,-34),(-5,-38,3,-36),col=LIGHT,w=2.4)
+    patch(p,(-45,8),(-47,-4,-34,-14),(-23,-24,-15,-22),(-6,-21,0,-13),
+          (7,-24,16,-24),(30,-23,39,-11),(50,3,42,15),(34,29,9,31),
+          (-14,34,-32,24),(-43,18,-45,8),fill=MILK)
+    patch(p,(-42,12),(-24,35,10,27),(32,25,44,10),(40,28,16,31),
+          (-17,37,-35,22),(-40,17,-42,12),fill=CREAM)
+    for sig in [-1,1]:
+        q=p.at(19*sig,0,0,sig,1)
+        ey=-2 if mood in ('happy','wave') else 0
+        line(q,(-9,ey+1),(-4,ey-5,5,ey-5),(7,ey-5,9,ey-4),w=2.9)
+        q.oval(12,5,6,2.9,PEACH)
+        for k in [-1,2]: q.oval(12+k,4.5,.8,.7,'#ce8e76')
+    if mood in ('happy','yawn','sip'):
+        if mood=='happy':
+            patch(p,(-10,10),(-2,13,11,8),(11,22,1,22),(-8,22,-10,10),fill='#865a50',edge=INK,w=2)
+            patch(p,(-5,18),(0,14,7,17),(5,23,-2,20),fill='#e79b85')
+        else: p.oval(1,13,3.2 if mood=='sip' else 6,3.8 if mood=='sip' else 7.2,'#8e6355',INK,1.7)
     else:
-        features+=oval(129,122,4.4 if mouth=='sip' else 6,5 if mouth=='sip' else 7,'#845b5f',INK,2)
-        features+=path('M122 118l2 -5 2 5',CLAW,INK,1.2)
-    body+=group(f'translate({face*.45} 0)', features)
-    if mug:
-        body+=group(f'translate({-7*ease} {-20*ease}) rotate({-12*ease} 152 148)',
-                    path('M161 140q14 -4 12 5q-1 7 -11 7','none','#486e80',4)+
-                    path('M138 137h25v18q0 5 -6 5h-13q-5 -1 -5 -6Z','#aad7df','#486e80',2)+
-                    oval(150.5,137.5,12.5,3.5,'#8a6454','#486e80',1.7)+
-                    path('M162 155q5 -7 11 -6q6 2 4 7q-4 5 -12 6Z',FUR,INK,1.8))
-    # Feet fold forwards and hang over the front lip only when seated.
-    drop = 14 if action=='toilet' else 0
-    body+=foot(1,fdx,fdy+drop,pitch)+foot(-1,-fdx,drop-fdy,-pitch)
-    body=group(f'translate({128+dx} {209+dy}) rotate({tilt}) scale({sx} {sy}) translate(-128 -209)',body)
-    shadow=oval(128,211,41-5*ease if action=='jump' else 41,3.5,'#997b5f')
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'+shadow+back+body+fore+'</svg>'
+        line(p,(-12,10),(-3,16,10,11),(12,10,13,9),w=2.1)
+    if mood not in ('sip','yawn'):
+        for x in (-10,9):
+            patch(p,(x-2,10),(x-1,7,x,5),(x+2,7,x+3,11),(x+1,12,x-2,10),fill=CLAW,edge=INK,w=1.15)
+
+
+def cup(p):
+    # Enamel camping mug with a berry illustration.
+    p.oval(12,0,6,6,CREAM,INK,2); p.oval(13,0,2.6,3,FUR)
+    patch(p,(-13,-9),(12,-9),(12,8),(12,13,6,13),(-6,13),(-12,13,-12,7),fill='#da9a70',edge=INK,w=2.1)
+    p.oval(-.5,-8.5,12.2,3.4,MILK,INK,1.6); p.oval(0,-8,9.7,1.7,'#986850')
+    line(p,(-8,-3),(-8,4),col='#ffdfb5',w=1.8); berry(p,2,4,3.4)
+    line(p,(2,.5),(4,-2),col=SHADOW,w=1.4)
+
+
+def commode(p):
+    blue,white,edge='#c0dad4','#f5f7e9','#597676'
+    patch(p,(168,140),(198,140),(196,169),(182,180),(164,173),fill=blue,edge=edge)
+    patch(p,(171,107),(213,107),(211,146),(211,151,207,151),(177,151),
+          (174,151,174,146),(171,107),fill=white,edge=edge)
+    patch(p,(205,114),(211,112),(208,146),(206,149,179,148),(179,144),(203,144),fill=blue)
+    patch(p,(170,106),(171,103,177,103),(211,103),(215,103,215,108),(215,111),
+          (169,111),(168,109,170,106),fill=white,edge=edge,w=2)
+    line(p,(198,120),(205,120),col=edge,w=3)
+    patch(p,(119,187),(156,186),(151,199,160,205),(164,211,156,212),(116,212),
+          (109,211,114,205),(123,197,119,187),fill=white,edge=edge)
+    patch(p,(137,195),(152,191),(148,200,154,207),(147,207),(140,204,137,195),fill=blue)
+    patch(p,(74,166),(190,166),(186,186,167,193),(146,202,118,198),(87,195,79,180),
+          (75,173,74,166),fill=white,edge=edge)
+    patch(p,(83,181),(105,198,139,193),(175,190,186,174),(180,190,159,195),
+          (136,201,112,195),(90,191,83,181),fill=blue)
+    p.oval(132,166,59,6.5,white,edge,2.5); p.oval(132,165.5,50,2.5,'#9abcb5')
+
+
+def render(action,i):
+    im=Image.new('RGBA',(256*S,256*S)); page=Pen(ImageDraw.Draw(im))
+    t=2*pi*i/COUNTS[action]; s,c=sin(t),cos(t); e=(1-c)/2
+    x,y,roll=126,150,0; sy=sx=1; hx,hy,hr=0,-40,-3
+    la,ra=6,7; lx,rx=-36,38; ly,ry=45,45; lp,rp=9,13; mood='smile'
+    # Front-limb angle is measured from dangling, positive towards the belly.
+    if action=='idle': la=24; ra=16
+    elif action=='hello':
+        ra=-106-17*s; la=12; roll=-3; hr=2+4*s; mood='wave'
+    elif action=='jump':
+        y+=[5,-7,-26,-12,4][i]; sy=[.91,1.01,1.04,.96,.93][i]; sx=2-sy
+        la=ra=[14,-30,-77,-43,17][i]; ly-=7*e; ry-=9*e; lp+=12*e; rp+=20*e; mood='happy'
+    elif action=='run':
+        x+=3*c; y-=3+4*abs(s); roll=7+2*s; hr=-6; hx=3
+        la=6+42*c; ra=12-45*c; lx+=13*c; rx-=13*c; ly-=11*(1+s)/2; ry-=11*(1-s)/2
+        lp+=37*c; rp-=35*c
+    elif action=='shake':
+        x+=3*s; roll=6*s; hr=11*s; hx=4*s; la=-13+14*c; ra=-13-14*c
+    elif action=='stretch':
+        la=-29-100*e; ra=-43-86*e; hy-=4*e; roll=3*s; hr=4*s; sy=1+.06*e; sx=1-.04*e; mood='yawn'
+    elif action=='sleep':
+        x=119; y=168; roll=-15; sx=1.04; sy=.72+.024*c; hr=-11; hy=-34; la=53; ra=44; lx-=3; rx+=2
+    elif action=='drink':
+        la=21-5*c; ra=30+12*e; hy+=3*e; hx=3+2*e; hr=4+4*e; mood='sip'
+    elif action=='toilet':
+        x=110; y=124; roll=-1+.85*s; sx=.79; sy=.70+.009*c; hy+=2*e; hr=-3+2*s; lx=-29; rx=31
+        ly=58+2*s; ry=58-2*s; la=16+4*s; ra=19-4*s
+    elif action=='offwork':
+        y-=7*e; roll=5*s; la=-85-22*s; ra=-90+21*s; hr=4*s; mood='happy'
+
+    page.oval(127,211,48-8*e if action=='jump' else 51,3.2,'#a58b6d')
+    if action=='toilet': commode(page)
+    if action=='run':
+        for ax,ay,r in [(48,175,4),(41,181,2.4)]: page.oval(ax+3*s,ay-3*e,r,r*.56,'#baa988')
+    body=page.at(x,y,roll,sx,sy); torso(body)
+    h=body.at(hx,hy,hr); head(h,mood)
+    leaves(h.at(22,-37,-8+3*s,.8,.8))
+    arm(body,-1,la)
+    if action!='drink': arm(body,1,ra)
+    foot(body,-1,lx,ly,lp); foot(body,1,rx,ry,rp)
+    if action=='drink':
+        u,v=27-15*e,-2-23*e
+        patch(body,(47,-17),(59,-19,58,-3),(59,8,50,9),(u+8,v+11,u+6,v+4),
+              (u+3,v-3,u+12,v-5),(41,-6,47,-17),fill=FUR,edge=INK)
+        cup(body.at(u,v,-13*e)); body.oval(u+12,v+2,5.5,5,FUR,INK,1.4)
+        line(body,(u+10,v),(u+12,v-1),col=LIGHT,w=1.3)
+    if action in ('idle','sleep'):
+        lunch(page.at(185 if action=='idle' else 181,202,3,1,1))
+    if action=='hello':
+        for a,b,k in [(198,106,1),(203,113,.65)]: line(page,(a+2*s,b),(a+5*k+2*s,b-4*k),col='#bc8c59',w=2.1)
+    if action=='sleep':
+        for a,b,k in [(172,111,.7),(185,95,1)]:
+            q=page.at(a+s*2,b-4*e,-9,k,k); line(q,(0,0),(9,0),(0,8),(10,8),col='#698b86',w=2.7)
+    if action=='shake':
+        for a,sg in [(49,-1),(203,1)]: line(page,(a,115),(a+sg*4,119,a+sg*3,125),col='#a19477',w=2)
+    if action=='offwork':
+        # Picnic time! Toss the rice ball and catch it when the loop restarts.
+        rice(page.at(180+15*c,97-62*e,15*s,.83,.83))
+        for ax,ay,ang in [(73,83,32),(198,118,-24)]:
+            q=page.at(ax+3*c,ay-5*e,ang+9*s,.66,.66); leaves(q)
+    return im.resize((256,256),Image.Resampling.LANCZOS)
 
 
 if __name__=='__main__':
-    with TemporaryDirectory() as tmp:
-        src=Path(tmp)/'frame.svg'
-        for action, count in COUNTS.items():
-            dest=OUT/action; dest.mkdir(exist_ok=True,parents=True)
-            for i in range(count):
-                src.write_text(frame(action,i),encoding='utf8')
-                subprocess.run(['sips','-s','format','png',str(src),'--out',str(dest/f'{i:02}.png')],check=True,stdout=subprocess.DEVNULL)
+    for action,count in COUNTS.items():
+        folder=OUT/action; folder.mkdir(exist_ok=True,parents=True)
+        for i in range(count): render(action,i).save(folder/f'{i:02d}.png')

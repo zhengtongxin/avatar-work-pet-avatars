@@ -4,6 +4,8 @@ The [Avatar Work Pet](https://github.com/zhengtongxin/avatar-work-pet) app downl
 
 ## Action preview
 
+![Full avatar cast in their menu colours](cast-preview.png)
+
 ![Snorlax, Cinnamoroll, Kirby and the Little Prince in their menu colours, walking, drinking and taking a toilet break](action-preview.png)
 
 ## Layout
