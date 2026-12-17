@@ -2,6 +2,10 @@
 
 The [Avatar Work Pet](https://github.com/zhengtongxin/avatar-work-pet) app downloads its avatars from this repository. Add an avatar here and it shows up in the app's Avatar menu within a few hours, with no app update.
 
+## Action preview
+
+![Snorlax, Cinnamoroll, Kirby and the Little Prince in their menu colours, walking, drinking and taking a toilet break](action-preview.png)
+
 ## Layout
 
 ```
@@ -30,7 +34,7 @@ Every avatar has the same ten actions with the same number of frames:
 - Full body, feet on the same ground line in every frame (about y = 210), centred left to right.
 - The same character in every frame: same colours, proportions and line weight.
 - `idle/00.png` is also the menu picture, so it must look good on its own.
-- Original characters only. Do not add characters that belong to someone else.
+- Original designs and fan-drawn interpretations are welcome. Draw your own frames rather than copying official sprites, and respect any applicable rights.
 
 ## manifest.json
 

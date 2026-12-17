@@ -135,6 +135,46 @@
       ],
       "sudoku": "Capydoku",
       "sudoku_zh": "卡皮数独"
+    },
+    {
+      "id": "snorlax",
+      "name": "Snorlax",
+      "name_zh": "卡比兽",
+      "background": "D6E9DD",
+      "version": 1,
+      "symbols": ["🍙", "🍎", "💤", "🍯", "🌳", "🍇"],
+      "sudoku": "Snordoku",
+      "sudoku_zh": "卡比兽数独"
+    },
+    {
+      "id": "cinnamoroll",
+      "name": "Cinnamoroll",
+      "name_zh": "玉桂狗",
+      "background": "D5EAF9",
+      "version": 1,
+      "symbols": ["☁️", "☕️", "🎀", "🧁", "🫖", "⭐️"],
+      "sudoku": "Cinnadoku",
+      "sudoku_zh": "玉桂狗数独"
+    },
+    {
+      "id": "kirby",
+      "name": "Kirby",
+      "name_zh": "星之卡比",
+      "background": "E6E5FA",
+      "version": 1,
+      "symbols": ["🌟", "🍅", "🍭", "🗡️", "🌈", "🍰"],
+      "sudoku": "Kirbydoku",
+      "sudoku_zh": "星之卡比数独"
+    },
+    {
+      "id": "littleprince",
+      "name": "The Little Prince",
+      "name_zh": "小王子",
+      "background": "D7E1F4",
+      "version": 1,
+      "symbols": ["🌹", "🦊", "🪐", "⭐️", "🌋", "🐑"],
+      "sudoku": "Prince Sudoku",
+      "sudoku_zh": "小王子数独"
     }
   ]
 }
