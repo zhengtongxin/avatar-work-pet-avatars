@@ -1,0 +1,140 @@
+{
+  "avatars": [
+    {
+      "id": "cat",
+      "name": "Cat",
+      "name_zh": "猫",
+      "background": "F4E5CC",
+      "version": 1,
+      "symbols": [
+        "🐟",
+        "🧶",
+        "🥛",
+        "🐭",
+        "🐾",
+        "🎀"
+      ],
+      "sudoku": "Mewdoku",
+      "sudoku_zh": "喵喵数独"
+    },
+    {
+      "id": "shiba",
+      "name": "Shiba",
+      "name_zh": "柴犬",
+      "background": "D6E6EE",
+      "version": 1,
+      "symbols": [
+        "🦴",
+        "🎾",
+        "🥩",
+        "🏠",
+        "🐾",
+        "🧦"
+      ],
+      "sudoku": "Dogdoku",
+      "sudoku_zh": "汪汪数独"
+    },
+    {
+      "id": "panda",
+      "name": "Panda",
+      "name_zh": "熊猫",
+      "background": "CFE3CF",
+      "version": 1,
+      "symbols": [
+        "🎋",
+        "🍃",
+        "🥟",
+        "🍎",
+        "🐾",
+        "⛰️"
+      ],
+      "sudoku": "Pandoku",
+      "sudoku_zh": "熊猫数独"
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "name_zh": "兔子",
+      "background": "F6D9DE",
+      "version": 1,
+      "symbols": [
+        "🥕",
+        "🥬",
+        "🌼",
+        "🍓",
+        "🐾",
+        "🌙"
+      ],
+      "sudoku": "Bundoku",
+      "sudoku_zh": "兔兔数独"
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "name_zh": "小熊",
+      "background": "F3E2C4",
+      "version": 1,
+      "symbols": [
+        "🍯",
+        "🐝",
+        "🍇",
+        "🐟",
+        "🐾",
+        "🌲"
+      ],
+      "sudoku": "Beardoku",
+      "sudoku_zh": "熊熊数独"
+    },
+    {
+      "id": "frog",
+      "name": "Frog",
+      "name_zh": "青蛙",
+      "background": "FBEBBE",
+      "version": 1,
+      "symbols": [
+        "🪰",
+        "🌸",
+        "🌧️",
+        "🍃",
+        "🐾",
+        "💧"
+      ],
+      "sudoku": "Frogdoku",
+      "sudoku_zh": "呱呱数独"
+    },
+    {
+      "id": "penguin",
+      "name": "Penguin",
+      "name_zh": "企鹅",
+      "background": "CFE4F2",
+      "version": 1,
+      "symbols": [
+        "🐟",
+        "🧊",
+        "❄️",
+        "🦐",
+        "🐾",
+        "🧣"
+      ],
+      "sudoku": "Pengdoku",
+      "sudoku_zh": "企鹅数独"
+    },
+    {
+      "id": "capybara",
+      "name": "Capybara",
+      "name_zh": "水豚",
+      "background": "DDE9D2",
+      "version": 1,
+      "symbols": [
+        "🍊",
+        "🌿",
+        "♨️",
+        "🍉",
+        "🐾",
+        "🌾"
+      ],
+      "sudoku": "Capydoku",
+      "sudoku_zh": "卡皮数独"
+    }
+  ]
+}
