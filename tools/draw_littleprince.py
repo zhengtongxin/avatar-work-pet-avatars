@@ -10,10 +10,10 @@ OUT = Path(__file__).resolve().parents[1] / 'littleprince'
 COUNTS = dict(idle=1, hello=5, jump=5, run=8, shake=5, drink=5,
               sleep=5, stretch=4, toilet=10, offwork=8)
 S = 4
-INK = '#4b403c'
-SKIN, BLUSH, HAIR = '#ffe0b4', '#f4b296', '#ffcf56'
-GREEN, DARK, PALE = '#75b58c', '#428774', '#acdbc1'
-GOLD, YELLOW, BROWN = '#e4a337', '#ffda69', '#9d654a'
+INK = '#63504a'
+SKIN, BLUSH, HAIR = '#ffe5ca', '#f2b3a2', '#f1bd64'
+GREEN, DARK, PALE = '#80b6a9', '#528e82', '#c5e1cc'
+GOLD, YELLOW, BROWN = '#d9984c', '#ffda84', '#a26f58'
 
 
 class Pen:
@@ -70,15 +70,14 @@ def head(p, mood, glance):
     p.oval(30,1,5.7,7.2,SKIN,INK)
     p.shape(path((-31,-8),(-32,-32,0,-33),(31,-35,32,-8),(34,20,9,25),
                  (-17,34,-28,14),(-32,8,-31,-8)),SKIN)
-    p.shape(path((-30,7),(-38,0,-33,-11),(-39,-12),(-35,-16,-31,-19),
-                 (-40,-18),(-38,-26,-28,-29),(-28,-35,-31,-39),(-20,-38,-18,-35),
-                 (-18,-41,-13,-46),(-10,-39,-4,-38),(3,-48,14,-48),
-                 (10,-43,11,-38),(22,-41,29,-37),(25,-35,23,-33),
-                 (34,-32,36,-24),(32,-25),(38,-16,32,-5),(30,0),
-                 (26,-11,21,-15),(18,-8,12,-7),(13,-14,11,-17),
-                 (3,-7,-9,-7),(-5,-10,-3,-16),(-13,-7,-23,-8),(-24,3,-30,7)),HAIR)
-    p.line(path((-27,-26),(-21,-33,-13,-31)), '#fff0a1',3)
-    p.line(path((-5,-32),(2,-38,6,-38)), '#fff0a1',2.4)
+    # Round windblown waves, with a single cowlick instead of a saw-tooth outline.
+    p.shape(path((-30,6),(-40,0,-33,-11),(-40,-22,-25,-29),(-23,-42,-10,-36),
+                 (-2,-47,8,-42),(2,-41,3,-36),(25,-45,29,-29),(41,-23,32,-12),
+                 (37,-3,30,4),(25,0,24,-11),(18,-5,12,-7),(19,-13,16,-19),
+                 (7,-4,-6,-8),(-1,-12,-1,-17),(-11,-5,-21,-8),(-22,3,-30,6)),HAIR)
+    p.shape(path((-30,-22),(-26,-34,-15,-31),(-8,-31,-6,-33),(-13,-23,-21,-23),
+                 (-27,-22,-30,-18)), '#ffdc91',None)
+    p.line(path((5,-30),(13,-36,20,-31)), '#ffe2a1',2.5)
     f=p.at(glance,0)
     for side in [-1,1]:
         x=side*11
@@ -86,7 +85,8 @@ def head(p, mood, glance):
             bend=3.3 if mood=='sleep' else -4.5
             f.line(path((x-3,4),(x,4+bend,x+3.3,4)),INK,2.2)
         else:
-            f.oval(x,3.5,2.7,4.1,INK)
+            f.line(path((x-3,-2),(x,-3.3,x+2,-2.5)),'#a68267',1.3)
+            f.oval(x,4,2.4,3.2,INK)
             f.oval(x-.4,2,1.0,1.05,'#fff7df')
         f.oval(side*18,10,5,2.8,BLUSH)
         for k in range(2):
@@ -162,6 +162,44 @@ def cup(p,x,y,a):
     q.line([(-7,-4),(-7,3)],'#e4faf1',2.4)
 
 
+def rose(p, breeze):
+    # Clear glass: leave the centre empty so the red petals stay bright at menu size.
+    rim='#83a9ae'; q=p.at(0,-1,2*breeze)
+    p.line(path((-17,18),(-18,7,-16,-12),(-16,-26,0,-28),(15,-29,17,-12),
+                (19,4,17,18)),rim,2.1)
+    p.line(path((-12,-11),(-12,-21,-5,-23)),'#fffaf0',2.8)
+    q.line(path((0,17),(3,7,-1,-8)),'#587f68',2.8)
+    for side,y in [(-1,7),(1,2)]:
+        q.shape(path((0,y+4),(side*8,y+2,side*11,y-5),(side*4,y-6,0,y+4)),
+                '#83af86','#5a826d',1.1)
+    q.shape(path((-1,-5),(-11,-6,-11,-15),(-8,-22,-3,-18),(2,-25,6,-19),
+                 (14,-19,10,-11),(7,-4,-1,-5)),'#cd5269','#964254',1.6)
+    q.shape(path((-8,-16),(-1,-12,2,-18),(7,-20,8,-16),(5,-10,0,-9)), '#f78d93',None)
+    q.line(path((-7,-16),(-2,-21,3,-17),(4,-14,0,-13),(-4,-14,-2,-16)), '#ac425c',1.3)
+    p.oval(0,19,20,4,'#bf9870','#846d5a',1.6)
+
+
+def fox(p, beat, running, sleepy):
+    fur,edge,cream='#d7824c','#845743','#fff0d8'
+    # The asymmetric white-tipped brush is separate from the ears and muzzle.
+    p.shape(path((1,15),(12,18,21,9),(27,3,25,-5),(40,4,34,14),(27,29,6,23)),fur,edge,1.9)
+    p.shape(path((25,-4),(37,4,33,13),(31,9),(28,11),(28,6),(25,7)),cream,None)
+    p.oval(2,10,13,15,fur,edge,1.9)
+    p.shape(path((-8,0),(0,5,7,2),(6,16,0,19),(-5,13,-8,0)),cream,None)
+    for x,k in [(-5,1),(6,-1)]:
+        p.oval(x+beat*k*3*running,23-abs(beat)*running*2,5,2.8,edge)
+    h=p.at(-3,-7,(-6 if sleepy else -3)+4*beat)
+    h.shape(path((-15,-1),(-18,-22),(-7,-16,-5,-11),(1,-13,7,-11),
+                 (14,-21,18,-24),(19,-11,16,-2),(17,6,1,14),(-12,11,-15,-1)),fur,edge,2)
+    for side in [-1,1]:
+        h.shape([(side*10,-11),(side*16,-18),(side*14,-8)],'#ae6553',None)
+    h.shape(path((-15,0),(-7,0,1,8),(10,0,16,-2),(14,8,1,13),(-10,9,-15,0)),cream,None)
+    for x in [-7,8]:
+        if sleepy: h.line(path((x-2,0),(x,3,x+2,0)),edge,1.4)
+        else: h.oval(x,0,1.6,2.2,'#493e3c')
+    h.oval(1,8,2.9,2,'#493e3c')
+
+
 def render(action, i):
     im=Image.new('RGBA',(256*S,256*S)); screen=Pen(ImageDraw.Draw(im))
     t=2*pi*i/COUNTS[action]; s,c=sin(t),cos(t); e=(1-c)/2
@@ -191,7 +229,7 @@ def render(action, i):
         mx=28-18*lift; my=-3-16*lift; armR=((30,1-7*lift),(mx+10,my+2)); armL=((-19,2),(-6,-1-6*lift)); flutter=2*s
     elif action=='sleep':
         # Reclined rather than a standing pose with closed eyes.
-        x=116; y=172; angle=-64+1.7*s; hy+=2*c; mood='sleep'; ha=-7
+        x=134; y=172; angle=-64+1.7*s; hy+=2*c; mood='sleep'; ha=-7
         armL=((-16,1),(-5,-3)); armR=((18,1),(7,-4)); near=((-17,33),(-10,45),1,-10); rear=((6,33),(9,47),1,-10)
         for j in range(2):
             q=screen.at(85+j*15+1.8*s,111-j*13-3*e,-10); k=7+3*j
@@ -208,16 +246,19 @@ def render(action, i):
         armL=((-25,-11),(-37,-23-9*c)); armR=((24,-15),(33,-32+6*s))
         near=((-15,31),(-23,47-11*e),-1,12*e)
         for j,(X,Y,R) in enumerate([(66,96,6),(184,69,8),(195,122,5)]): star(screen,X+3*cos(t+j),Y+4*sin(t+j),R,12*s)
+    rose(screen.at(40 if action=='sleep' else 58,188),s)
     if not seated: screen.oval(126,207,34-3*e,2.8,(69,82,70,49))
-    p=screen.at(x,y,angle,sx,sy)
+    p=screen.at(x,y+3,angle,sx,sy*.93)
     leg(p,(7,13),*rear[:2],rear[2],True,rear[3]); leg(p,(-6,13),*near[:2],near[2],False,near[3])
     scarf_tail(p,flutter); limb(p,(-12,-14),*armL,DARK); coat(p,seated)
     limb(p,(12,-14),*armR,GREEN)
     p.shape(path((-14,-21),(-1,-18,11,-24),(15,-21,15,-17),
                  (3,-10,-12,-13),(-18,-16,-14,-21)),YELLOW)
-    head(p.at(hx,hy,ha),mood,look)
+    head(p.at(hx,hy,ha+(-5 if action=='idle' else 0),1.08,1.08),mood,look)
     if action=='drink':
         cup(p,mx,my,-3-17*lift); p.oval(mx+11,my+4,4.5,4.2,SKIN,INK,1.7)
+    running=action=='run'; sleepy=action=='sleep'
+    fox(screen.at(202+3*c*running,187-4*abs(s)*running,0,.92,.92),s,running,sleepy)
     return im.resize((256,256),Image.Resampling.LANCZOS)
 
 

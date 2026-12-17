@@ -171,7 +171,7 @@
       "name": "The Little Prince",
       "name_zh": "小王子",
       "background": "D7E1F4",
-      "version": 1,
+      "version": 2,
       "symbols": ["🌹", "🦊", "🪐", "⭐️", "🌋", "🐑"],
       "sudoku": "Prince Sudoku",
       "sudoku_zh": "小王子数独"
