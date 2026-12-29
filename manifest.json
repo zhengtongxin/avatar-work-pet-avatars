@@ -141,8 +141,15 @@
       "name": "Snorlax",
       "name_zh": "卡比兽",
       "background": "D6E9DD",
-      "version": 2,
-      "symbols": ["🍙", "🍎", "💤", "🍯", "🌳", "🍇"],
+      "version": 3,
+      "symbols": [
+        "🍙",
+        "🍎",
+        "💤",
+        "🍯",
+        "🌳",
+        "🍇"
+      ],
       "sudoku": "Snordoku",
       "sudoku_zh": "卡比兽数独"
     },
@@ -151,8 +158,15 @@
       "name": "Cinnamoroll",
       "name_zh": "玉桂狗",
       "background": "D5EAF9",
-      "version": 2,
-      "symbols": ["☁️", "☕️", "🎀", "🧁", "🫖", "⭐️"],
+      "version": 3,
+      "symbols": [
+        "☁️",
+        "☕️",
+        "🎀",
+        "🧁",
+        "🫖",
+        "⭐️"
+      ],
       "sudoku": "Cinnadoku",
       "sudoku_zh": "玉桂狗数独"
     },
@@ -161,8 +175,15 @@
       "name": "Kirby",
       "name_zh": "星之卡比",
       "background": "E6E5FA",
-      "version": 2,
-      "symbols": ["🌟", "🍅", "🍭", "🗡️", "🌈", "🍰"],
+      "version": 3,
+      "symbols": [
+        "🌟",
+        "🍅",
+        "🍭",
+        "🗡️",
+        "🌈",
+        "🍰"
+      ],
       "sudoku": "Kirbydoku",
       "sudoku_zh": "星之卡比数独"
     },
@@ -171,8 +192,15 @@
       "name": "The Little Prince",
       "name_zh": "小王子",
       "background": "D7E1F4",
-      "version": 2,
-      "symbols": ["🌹", "🦊", "🪐", "⭐️", "🌋", "🐑"],
+      "version": 3,
+      "symbols": [
+        "🌹",
+        "🦊",
+        "🪐",
+        "⭐️",
+        "🌋",
+        "🐑"
+      ],
       "sudoku": "Prince Sudoku",
       "sudoku_zh": "小王子数独"
     },
@@ -181,40 +209,119 @@
       "name": "Kris Wu",
       "name_zh": "吴亦凡",
       "background": "E4E2F0",
-      "version": 1,
-      "symbols": ["🎤", "🎧", "🎹", "🎵", "💿", "⭐️"],
+      "version": 2,
+      "symbols": [
+        "🎤",
+        "🎧",
+        "🎹",
+        "🎵",
+        "💿",
+        "⭐️"
+      ],
       "sudoku": "Stage Sudoku",
       "sudoku_zh": "舞台数独"
     },
     {
-      "id": "pooh", "name": "Winnie the Pooh", "name_zh": "小熊维尼",
-      "background": "DFEAD6", "version": 1,
-      "symbols": ["🍯", "🐝", "🎈", "🪵", "🌼", "🦋"],
-      "sudoku": "Honey Sudoku", "sudoku_zh": "蜂蜜数独"
+      "id": "pooh",
+      "name": "Winnie the Pooh",
+      "name_zh": "小熊维尼",
+      "background": "DFEAD6",
+      "version": 2,
+      "symbols": [
+        "🍯",
+        "🐝",
+        "🎈",
+        "🪵",
+        "🌼",
+        "🦋"
+      ],
+      "sudoku": "Honey Sudoku",
+      "sudoku_zh": "蜂蜜数独"
     },
     {
-      "id": "mickey", "name": "Mickey Mouse", "name_zh": "米奇",
-      "background": "DCEAF5", "version": 1,
-      "symbols": ["🧤", "🎶", "🎬", "🚢", "⭐️", "🎺"],
-      "sudoku": "Steamboat Sudoku", "sudoku_zh": "汽船数独"
+      "id": "mickey",
+      "name": "Mickey Mouse",
+      "name_zh": "米奇",
+      "background": "DCEAF5",
+      "version": 1,
+      "symbols": [
+        "🧤",
+        "🎶",
+        "🎬",
+        "🚢",
+        "⭐️",
+        "🎺"
+      ],
+      "sudoku": "Steamboat Sudoku",
+      "sudoku_zh": "汽船数独"
     },
     {
-      "id": "tutu", "name": "Big Ear Tutu", "name_zh": "大耳朵图图",
-      "background": "E0EDD9", "version": 1,
-      "symbols": ["⭐️", "🖍️", "🍦", "🎒", "⚽️", "🐈"],
-      "sudoku": "Tutu Sudoku", "sudoku_zh": "图图数独"
+      "id": "tutu",
+      "name": "Big Ear Tutu",
+      "name_zh": "大耳朵图图",
+      "background": "E0EDD9",
+      "version": 2,
+      "symbols": [
+        "⭐️",
+        "🖍️",
+        "🍦",
+        "🎒",
+        "⚽️",
+        "🐈"
+      ],
+      "sudoku": "Tutu Sudoku",
+      "sudoku_zh": "图图数独"
     },
     {
-      "id": "pleasantgoat", "name": "Pleasant Goat", "name_zh": "喜羊羊",
-      "background": "CFE4DC", "version": 1,
-      "symbols": ["🔔", "☁️", "🌿", "⚽️", "🌀", "🌞"],
-      "sudoku": "Bell Sudoku", "sudoku_zh": "铃铛数独"
+      "id": "pleasantgoat",
+      "name": "Pleasant Goat",
+      "name_zh": "喜羊羊",
+      "background": "CFE4DC",
+      "version": 2,
+      "symbols": [
+        "🔔",
+        "☁️",
+        "🌿",
+        "⚽️",
+        "🌀",
+        "🌞"
+      ],
+      "sudoku": "Bell Sudoku",
+      "sudoku_zh": "铃铛数独"
     },
     {
-      "id": "wolffy", "name": "Wolffy", "name_zh": "灰太狼",
-      "background": "F5E1CB", "version": 1,
-      "symbols": ["🧢", "🔧", "💡", "🏰", "🧣", "⚙️"],
-      "sudoku": "Inventor Sudoku", "sudoku_zh": "发明家数独"
+      "id": "wolffy",
+      "name": "Wolffy",
+      "name_zh": "灰太狼",
+      "background": "F5E1CB",
+      "version": 2,
+      "symbols": [
+        "🧢",
+        "🔧",
+        "💡",
+        "🏰",
+        "🧣",
+        "⚙️"
+      ],
+      "sudoku": "Inventor Sudoku",
+      "sudoku_zh": "发明家数独"
+    },
+    {
+      "id": "nailong",
+      "name": "Nailong",
+      "name_zh": "奶龙",
+      "background": "F7E7A8",
+      "version": 1,
+      "symbols": [
+        "🥭",
+        "🌿",
+        "🌟",
+        "🧋",
+        "🐾",
+        "🎈"
+      ],
+      "sudoku": "Nailongdoku",
+      "sudoku_zh": "奶龙数独"
     }
   ]
 }
