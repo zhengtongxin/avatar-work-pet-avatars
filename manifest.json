@@ -239,23 +239,6 @@
       "sudoku_zh": "蜂蜜数独"
     },
     {
-      "id": "mickey",
-      "name": "Mickey Mouse",
-      "name_zh": "米奇",
-      "background": "DCEAF5",
-      "version": 1,
-      "symbols": [
-        "🧤",
-        "🎶",
-        "🎬",
-        "🚢",
-        "⭐️",
-        "🎺"
-      ],
-      "sudoku": "Steamboat Sudoku",
-      "sudoku_zh": "汽船数独"
-    },
-    {
       "id": "tutu",
       "name": "Big Ear Tutu",
       "name_zh": "大耳朵图图",
