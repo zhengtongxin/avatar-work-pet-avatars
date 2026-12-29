@@ -39,7 +39,7 @@
       "name": "Panda",
       "name_zh": "熊猫",
       "background": "CFE3CF",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🎋",
         "🍃",
@@ -73,7 +73,7 @@
       "name": "Bear",
       "name_zh": "小熊",
       "background": "F3E2C4",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🍯",
         "🐝",
@@ -90,7 +90,7 @@
       "name": "Frog",
       "name_zh": "青蛙",
       "background": "FBEBBE",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🪰",
         "🌸",
@@ -107,7 +107,7 @@
       "name": "Penguin",
       "name_zh": "企鹅",
       "background": "CFE4F2",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🐟",
         "🧊",
@@ -124,7 +124,7 @@
       "name": "Capybara",
       "name_zh": "水豚",
       "background": "DDE9D2",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🍊",
         "🌿",
@@ -158,7 +158,7 @@
       "name": "Cinnamoroll",
       "name_zh": "玉桂狗",
       "background": "D5EAF9",
-      "version": 4,
+      "version": 5,
       "symbols": [
         "☁️",
         "☕️",
@@ -226,7 +226,7 @@
       "name": "Winnie the Pooh",
       "name_zh": "小熊维尼",
       "background": "DFEAD6",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "🍯",
         "🐝",
@@ -243,7 +243,7 @@
       "name": "Big Ear Tutu",
       "name_zh": "大耳朵图图",
       "background": "E0EDD9",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "⭐️",
         "🖍️",
