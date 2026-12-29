@@ -141,7 +141,7 @@
       "name": "Snorlax",
       "name_zh": "卡比兽",
       "background": "D6E9DD",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "🍙",
         "🍎",
@@ -158,7 +158,7 @@
       "name": "Cinnamoroll",
       "name_zh": "玉桂狗",
       "background": "D5EAF9",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "☁️",
         "☕️",
@@ -175,7 +175,7 @@
       "name": "Kirby",
       "name_zh": "星之卡比",
       "background": "E6E5FA",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "🌟",
         "🍅",
@@ -192,7 +192,7 @@
       "name": "The Little Prince",
       "name_zh": "小王子",
       "background": "D7E1F4",
-      "version": 3,
+      "version": 4,
       "symbols": [
         "🌹",
         "🦊",
@@ -209,7 +209,7 @@
       "name": "Kris Wu",
       "name_zh": "吴亦凡",
       "background": "E4E2F0",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🎤",
         "🎧",
@@ -226,7 +226,7 @@
       "name": "Winnie the Pooh",
       "name_zh": "小熊维尼",
       "background": "DFEAD6",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🍯",
         "🐝",
@@ -243,7 +243,7 @@
       "name": "Big Ear Tutu",
       "name_zh": "大耳朵图图",
       "background": "E0EDD9",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "⭐️",
         "🖍️",
@@ -260,7 +260,7 @@
       "name": "Pleasant Goat",
       "name_zh": "喜羊羊",
       "background": "CFE4DC",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🔔",
         "☁️",
@@ -277,7 +277,7 @@
       "name": "Wolffy",
       "name_zh": "灰太狼",
       "background": "F5E1CB",
-      "version": 2,
+      "version": 3,
       "symbols": [
         "🧢",
         "🔧",
@@ -294,7 +294,7 @@
       "name": "Nailong",
       "name_zh": "奶龙",
       "background": "F7E7A8",
-      "version": 1,
+      "version": 2,
       "symbols": [
         "🥭",
         "🌿",
