@@ -223,10 +223,10 @@
     },
     {
       "id": "pooh",
-      "name": "Winnie the Pooh",
-      "name_zh": "小熊维尼",
-      "background": "DFEAD6",
-      "version": 4,
+      "name": "Honeydrop",
+      "name_zh": "蜜糖熊",
+      "background": "E6D4BB",
+      "version": 5,
       "symbols": [
         "🍯",
         "🐝",
